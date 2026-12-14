@@ -2,7 +2,7 @@
 # freshness job resolves and updates this pin. The published image has a
 # separate digest that is signed with cosign and recorded in the Ed25519
 # manifest.
-FROM cgr.dev/chainguard/wolfi-base@sha256:65e1acb87a2bf356b92c5f70f3980f03b4bb51dfd483c834e01557525f15c1d9
+FROM cgr.dev/chainguard/wolfi-base@sha256:bfabb3bc945076de490603cd5bd0592c5cc1ae32b5f98450816754a08bd0ab3b
 
 # Node major and Python minor are pinned here, in the one place every variant
 # inherits from. The regression suite asserts these majors so an unnoticed
