@@ -1,0 +1,20 @@
+# Provenance of the baked sixways-probe binaries (see scripts/build-probe.sh).
+# Edit source_commit, the sibling.<repo> pins (every ../sibling path-dep repo of the endpoint workspace,
+# including transitive ones, at the commit whose combination keeps the endpoint Cargo.lock valid) and rustc, run scripts/build-probe.sh --update, commit PROVENANCE + SHA256SUMS.
+source_repo=SixWays/sixways-endpoint-dev (public mirror: github.com/sixways-ai/sixways)
+source_commit=46886e2a4f367ccc621a34845ccb08ad8450a2f5
+sibling.sixways-pulse=b434f79bf0c3a211ead6ca44681421df982f1331
+sibling.sixways-process-sandbox=8576eb3f841a9e43a1aec88afd92ed45e32dc14f
+sibling.sixways-es-monitor=7a3b1c191c3c8717fb1389b90924904a77598a16
+sibling.sixways-microvm=24c2b71366a46a59456e5d66993ef355026db3b0
+sibling.sixways-appsec=ba4cc2527f2822e148301fe9ebbb4d68d15fe22c
+sibling.sixways-mcp-governance=514f096fd894c814fc757268bfc0571793d2e97a
+sibling.sixways-git-governance=c65b93a61710d7144c12ab9f7755d2d1cdba326c
+sibling.sixways-mesh=6c59455bec2a798577efe34db0ca73b963111b6a
+sibling.sixways-ebpf-enforcement=4c0515070a67f0544c3856c4e34238b4213f336d
+rustc=1.96.0
+builder=rust:1.96.0-bookworm@sha256:5e2214abe154fe26e39f64488952e5c991eeed1d6d6da7cc8381ae83927f0cfc
+build_platform=linux/amd64 (the same image and platform on every runner; see scripts/lib-builder.sh)
+package=sixways-probe
+build=cargo build --release --locked --target <arch>-unknown-linux-musl -p sixways-probe
+linker=rust-lld (static musl, no C toolchain)

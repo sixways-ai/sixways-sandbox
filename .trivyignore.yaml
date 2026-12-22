@@ -1,0 +1,222 @@
+vulnerabilities:
+  - id: CVE-2026-93748
+    paths:
+      - usr/lib/node_modules/npm/node_modules/http-cache-semantics/package.json
+    expired_at: 2026-11-02
+    statement: >-
+      http-cache-semantics 4.2.0 is bundled inside npm (nodejs-22 apk) and is
+      npm's own single-user HTTP client cache, not a shared cache, so the
+      cross-user max-stale leak does not apply. No fixed release exists in the
+      npm registry (4.2.0 is latest; npm 12.2.0 and make-fetch-happen 16.0.1
+      still depend on it). Expires so the gate fails again if upstream is
+      still unfixed. Decision: Shaun, 2026-10-03.
+  - id: CVE-2026-140229
+    paths:
+      - usr/lib/node_modules/npm/node_modules/tar/package.json
+    expired_at: 2027-03-07
+    statement: >-
+      tar 7.5.21 is bundled inside npm (pinned by common/patch-npm-deps.sh).
+      The fix needs tar >= 8.0.2; no npm release bundles tar 8 (npm 12.2.3
+      requires tar ^7.5.22) and tar 8 is a new API that breaks npm install and
+      npm pack when overridden. Tracked in SixWays/sixways-sandbox-dev#87;
+      remove once npm bundles tar >= 8.0.2. Accepted by Shaun 2026-12-07.
+  - id: CVE-2026-140230
+    paths:
+      - usr/lib/node_modules/npm/node_modules/tar/package.json
+    expired_at: 2027-03-07
+    statement: >-
+      tar 7.5.21 is bundled inside npm (pinned by common/patch-npm-deps.sh).
+      The fix needs tar >= 8.0.2; no npm release bundles tar 8 (npm 12.2.3
+      requires tar ^7.5.22) and tar 8 is a new API that breaks npm install and
+      npm pack when overridden. Tracked in SixWays/sixways-sandbox-dev#87;
+      remove once npm bundles tar >= 8.0.2. Accepted by Shaun 2026-12-07.
+  - id: CVE-2026-140231
+    paths:
+      - usr/lib/node_modules/npm/node_modules/tar/package.json
+    expired_at: 2027-03-07
+    statement: >-
+      tar 7.5.21 is bundled inside npm (pinned by common/patch-npm-deps.sh).
+      The fix needs tar >= 8.0.2; no npm release bundles tar 8 (npm 12.2.3
+      requires tar ^7.5.22) and tar 8 is a new API that breaks npm install and
+      npm pack when overridden. Tracked in SixWays/sixways-sandbox-dev#87;
+      remove once npm bundles tar >= 8.0.2. Accepted by Shaun 2026-12-07.
+  - id: CVE-2026-140234
+    paths:
+      - usr/lib/node_modules/npm/node_modules/tar/package.json
+    expired_at: 2027-03-07
+    statement: >-
+      tar 7.5.21 is bundled inside npm (pinned by common/patch-npm-deps.sh).
+      The fix needs tar >= 8.0.2; no npm release bundles tar 8 (npm 12.2.3
+      requires tar ^7.5.22) and tar 8 is a new API that breaks npm install and
+      npm pack when overridden. Tracked in SixWays/sixways-sandbox-dev#87;
+      remove once npm bundles tar >= 8.0.2. Accepted by Shaun 2026-12-07.
+  - id: CVE-2026-140235
+    paths:
+      - usr/lib/node_modules/npm/node_modules/tar/package.json
+    expired_at: 2027-03-07
+    statement: >-
+      tar 7.5.21 is bundled inside npm (pinned by common/patch-npm-deps.sh).
+      The fix needs tar >= 8.0.2; no npm release bundles tar 8 (npm 12.2.3
+      requires tar ^7.5.22) and tar 8 is a new API that breaks npm install and
+      npm pack when overridden. Tracked in SixWays/sixways-sandbox-dev#87;
+      remove once npm bundles tar >= 8.0.2. Accepted by Shaun 2026-12-07.
+  - id: CVE-2026-140236
+    paths:
+      - usr/lib/node_modules/npm/node_modules/tar/package.json
+    expired_at: 2027-03-07
+    statement: >-
+      tar 7.5.21 is bundled inside npm (pinned by common/patch-npm-deps.sh).
+      The fix needs tar >= 8.0.2; no npm release bundles tar 8 (npm 12.2.3
+      requires tar ^7.5.22) and tar 8 is a new API that breaks npm install and
+      npm pack when overridden. Tracked in SixWays/sixways-sandbox-dev#87;
+      remove once npm bundles tar >= 8.0.2. Accepted by Shaun 2026-12-07.
+  - id: CVE-2026-140238
+    paths:
+      - usr/lib/node_modules/npm/node_modules/tar/package.json
+    expired_at: 2027-03-07
+    statement: >-
+      tar 7.5.21 is bundled inside npm (pinned by common/patch-npm-deps.sh).
+      The fix needs tar >= 8.0.2; no npm release bundles tar 8 (npm 12.2.3
+      requires tar ^7.5.22) and tar 8 is a new API that breaks npm install and
+      npm pack when overridden. Tracked in SixWays/sixways-sandbox-dev#87;
+      remove once npm bundles tar >= 8.0.2. Accepted by Shaun 2026-12-07.
+  - id: CVE-2026-140239
+    paths:
+      - usr/lib/node_modules/npm/node_modules/tar/package.json
+    expired_at: 2027-03-07
+    statement: >-
+      tar 7.5.21 is bundled inside npm (pinned by common/patch-npm-deps.sh).
+      The fix needs tar >= 8.0.2; no npm release bundles tar 8 (npm 12.2.3
+      requires tar ^7.5.22) and tar 8 is a new API that breaks npm install and
+      npm pack when overridden. Tracked in SixWays/sixways-sandbox-dev#87;
+      remove once npm bundles tar >= 8.0.2. Accepted by Shaun 2026-12-07.
+  - id: CVE-2026-140240
+    paths:
+      - usr/lib/node_modules/npm/node_modules/tar/package.json
+    expired_at: 2027-03-07
+    statement: >-
+      tar 7.5.21 is bundled inside npm (pinned by common/patch-npm-deps.sh).
+      The fix needs tar >= 8.0.2; no npm release bundles tar 8 (npm 12.2.3
+      requires tar ^7.5.22) and tar 8 is a new API that breaks npm install and
+      npm pack when overridden. Tracked in SixWays/sixways-sandbox-dev#87;
+      remove once npm bundles tar >= 8.0.2. Accepted by Shaun 2026-12-07.
+  - id: CVE-2026-140242
+    paths:
+      - usr/lib/node_modules/npm/node_modules/tar/package.json
+    expired_at: 2027-03-07
+    statement: >-
+      tar 7.5.21 is bundled inside npm (pinned by common/patch-npm-deps.sh).
+      The fix needs tar >= 8.0.2; no npm release bundles tar 8 (npm 12.2.3
+      requires tar ^7.5.22) and tar 8 is a new API that breaks npm install and
+      npm pack when overridden. Tracked in SixWays/sixways-sandbox-dev#87;
+      remove once npm bundles tar >= 8.0.2. Accepted by Shaun 2026-12-07.
+  - id: CVE-2026-140244
+    paths:
+      - usr/lib/node_modules/npm/node_modules/tar/package.json
+    expired_at: 2027-03-07
+    statement: >-
+      tar 7.5.21 is bundled inside npm (pinned by common/patch-npm-deps.sh).
+      The fix needs tar >= 8.0.2; no npm release bundles tar 8 (npm 12.2.3
+      requires tar ^7.5.22) and tar 8 is a new API that breaks npm install and
+      npm pack when overridden. Tracked in SixWays/sixways-sandbox-dev#87;
+      remove once npm bundles tar >= 8.0.2. Accepted by Shaun 2026-12-07.
+  - id: CVE-2026-140245
+    paths:
+      - usr/lib/node_modules/npm/node_modules/tar/package.json
+    expired_at: 2027-03-07
+    statement: >-
+      tar 7.5.21 is bundled inside npm (pinned by common/patch-npm-deps.sh).
+      The fix needs tar >= 8.0.2; no npm release bundles tar 8 (npm 12.2.3
+      requires tar ^7.5.22) and tar 8 is a new API that breaks npm install and
+      npm pack when overridden. Tracked in SixWays/sixways-sandbox-dev#87;
+      remove once npm bundles tar >= 8.0.2. Accepted by Shaun 2026-12-07.
+  - id: CVE-2026-140246
+    paths:
+      - usr/lib/node_modules/npm/node_modules/tar/package.json
+    expired_at: 2027-03-07
+    statement: >-
+      tar 7.5.21 is bundled inside npm (pinned by common/patch-npm-deps.sh).
+      The fix needs tar >= 8.0.2; no npm release bundles tar 8 (npm 12.2.3
+      requires tar ^7.5.22) and tar 8 is a new API that breaks npm install and
+      npm pack when overridden. Tracked in SixWays/sixways-sandbox-dev#87;
+      remove once npm bundles tar >= 8.0.2. Accepted by Shaun 2026-12-07.
+  - id: CVE-2026-140247
+    paths:
+      - usr/lib/node_modules/npm/node_modules/tar/package.json
+    expired_at: 2027-03-07
+    statement: >-
+      tar 7.5.21 is bundled inside npm (pinned by common/patch-npm-deps.sh).
+      The fix needs tar >= 8.0.2; no npm release bundles tar 8 (npm 12.2.3
+      requires tar ^7.5.22) and tar 8 is a new API that breaks npm install and
+      npm pack when overridden. Tracked in SixWays/sixways-sandbox-dev#87;
+      remove once npm bundles tar >= 8.0.2. Accepted by Shaun 2026-12-07.
+  - id: CVE-2026-140249
+    paths:
+      - usr/lib/node_modules/npm/node_modules/tar/package.json
+    expired_at: 2027-03-07
+    statement: >-
+      tar 7.5.21 is bundled inside npm (pinned by common/patch-npm-deps.sh).
+      The fix needs tar >= 8.0.2; no npm release bundles tar 8 (npm 12.2.3
+      requires tar ^7.5.22) and tar 8 is a new API that breaks npm install and
+      npm pack when overridden. Tracked in SixWays/sixways-sandbox-dev#87;
+      remove once npm bundles tar >= 8.0.2. Accepted by Shaun 2026-12-07.
+  - id: CVE-2026-140250
+    paths:
+      - usr/lib/node_modules/npm/node_modules/tar/package.json
+    expired_at: 2027-03-07
+    statement: >-
+      tar 7.5.21 is bundled inside npm (pinned by common/patch-npm-deps.sh).
+      The fix needs tar >= 8.0.2; no npm release bundles tar 8 (npm 12.2.3
+      requires tar ^7.5.22) and tar 8 is a new API that breaks npm install and
+      npm pack when overridden. Tracked in SixWays/sixways-sandbox-dev#87;
+      remove once npm bundles tar >= 8.0.2. Accepted by Shaun 2026-12-07.
+  - id: CVE-2026-140118
+    paths:
+      - usr/lib/node_modules/npm/node_modules/tar/package.json
+    expired_at: 2027-03-07
+    statement: >-
+      tar 7.5.21 is bundled inside npm (pinned by common/patch-npm-deps.sh).
+      Denial of service in async extraction, published 2026-12-07 and fixed
+      only in tar 8.0.0; no npm release bundles tar 8 (npm 12.2.3 requires
+      tar ^7.5.22) and tar 8 is a new API that breaks npm install and npm pack
+      when overridden. Tracked in SixWays/sixways-sandbox-dev#87; remove once
+      npm bundles tar >= 8.0.2. Accepted by Shaun 2026-12-08.
+  - id: CVE-2026-140119
+    paths:
+      - usr/lib/node_modules/npm/node_modules/tar/package.json
+    expired_at: 2027-03-07
+    statement: >-
+      tar 7.5.21 is bundled inside npm (pinned by common/patch-npm-deps.sh).
+      Denial of service in async extraction, published 2026-12-07 and fixed
+      only in tar 8.0.0; no npm release bundles tar 8 (npm 12.2.3 requires
+      tar ^7.5.22) and tar 8 is a new API that breaks npm install and npm pack
+      when overridden. Tracked in SixWays/sixways-sandbox-dev#87; remove once
+      npm bundles tar >= 8.0.2. Accepted by Shaun 2026-12-08.
+  - id: CVE-2026-127109
+    paths:
+      - usr/lib/node_modules/npm/node_modules/promzard/package.json
+    expired_at: 2027-03-07
+    statement: >-
+      promzard 4.0.0 is bundled inside npm (used by npm init) and is the newest
+      release, so no fixed version exists. common/patch-npm-deps.sh patches the
+      flaw in the image, and tests/test-sandbox-images.sh fails if the exploit
+      works again; Trivy only reads the version. Remove once npm bundles a
+      fixed promzard. Accepted by Shaun 2026-12-22.
+misconfigurations:
+  - id: AVD-DS-0002
+    paths:
+      - base/Dockerfile
+      - base/Dockerfile.ubuntu
+      - devcontainer/Dockerfile
+      - go/Dockerfile
+      - microvm/base/Dockerfile
+      - microvm/node/Dockerfile
+      - microvm/python/Dockerfile
+      - node/Dockerfile
+      - python/Dockerfile
+      - rust/Dockerfile
+    expired_at: 2027-08-23
+    statement: >-
+      Container images retain root as Config.User only for the endpoint-owned
+      mount/bootstrap path, which drops to uid 1000 before agent execution.
+      microVM images instead require a privileged PID 1 to configure the guest.

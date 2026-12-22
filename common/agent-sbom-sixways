@@ -1,0 +1,126 @@
+#!/bin/bash
+# agent-sbom-sixways: write a CycloneDX record of the Claude Code build that is
+# installed in this container.
+#
+# Why: the claude executable is a Bun single-file binary. Its JavaScript and the
+# npm dependencies it was built from are bundled inside, with no manifest, so
+# Syft, Trivy and Grype find no package in it. The endpoint's install also
+# removes the npm metadata that would have named it: `claude install` replaces
+# the npm global package with a native build under ~/.local/share/claude.
+# Without this record, an SBOM or CVE scan of a running sandbox omits Claude
+# Code itself.
+#
+# What it records: the build that `claude` on PATH actually runs. The version
+# comes from the install layout (the native installer's versions/<v> file name,
+# or the npm package's package.json) and must agree with `claude --version`.
+# The record also gives the install method, path and SHA-256. The purl is
+# pkg:npm/%40anthropic-ai/claude-code@<version>, the identifier the GitHub
+# advisories for Claude Code use, for native builds as well.
+#
+# What it cannot record: the bundled dependency tree. The component is marked
+# with a CycloneDX composition of aggregate "incomplete". A scan of this record
+# can match advisories against Claude Code's own version, never against a
+# library inside the binary.
+#
+# The endpoint runs this as the sandbox user after the launch-time install. It
+# describes the install at that moment; when the auto-updater is on it can
+# replace the build later, so run it again before a scan. The default output
+# path is under $HOME, which the strict tier mounts as tmpfs: it is visible to a
+# scanner that reads the live container filesystem, not to `docker export` or an
+# image scan. Collect it with `docker exec` (pass `-` to print it).
+#
+# Usage: agent-sbom-sixways [OUTPUT | -]
+#   default OUTPUT: ${XDG_DATA_HOME:-$HOME/.local/share}/sixways/sbom/claude-code.cdx.json
+# Exit status: 0 when a record was written; 1 when no Claude Code is on PATH or
+# the layout and `claude --version` disagree (nothing is written).
+set -euo pipefail
+
+die() { echo "agent-sbom-sixways: $*" >&2; exit 1; }
+
+out="${1:-${XDG_DATA_HOME:-$HOME/.local/share}/sixways/sbom/claude-code.cdx.json}"
+
+command -v jq >/dev/null 2>&1 || die "jq is not installed"
+link="$(command -v claude 2>/dev/null)" || die "no claude on PATH"
+bin="$(readlink -f "$link")" || die "cannot resolve $link"
+[ -f "$bin" ] || die "$link does not resolve to a file"
+
+# Install layout -> method and version. Unknown layouts are refused rather
+# than guessed.
+case "$bin" in
+    */claude/versions/*)
+        method=native
+        layout_version="${bin##*/}"
+        ;;
+    */node_modules/@anthropic-ai/claude-code/*)
+        method=npm
+        pkg="${bin%%/node_modules/@anthropic-ai/claude-code/*}/node_modules/@anthropic-ai/claude-code/package.json"
+        [ -f "$pkg" ] || die "no package.json for $bin"
+        [ "$(jq -r .name "$pkg")" = "@anthropic-ai/claude-code" ] || die "$pkg is not @anthropic-ai/claude-code"
+        layout_version="$(jq -r .version "$pkg")"
+        ;;
+    *)
+        die "unrecognised Claude Code install layout: $bin"
+        ;;
+esac
+
+# `claude --version` prints "<version> (Claude Code)".
+reported="$("$bin" --version 2>/dev/null | head -n 1)" || die "$bin --version failed"
+run_version="${reported%% *}"
+[ "$run_version" = "$layout_version" ] \
+    || die "version mismatch: layout says '$layout_version', $bin --version says '$reported'"
+case "$run_version" in
+    [0-9]*.[0-9]*.[0-9]*) ;;
+    *) die "unexpected version string: '$reported'" ;;
+esac
+
+sha="$(sha256sum "$bin")"; sha="${sha%% *}"
+purl="pkg:npm/%40anthropic-ai/claude-code@${run_version}"
+uuid="$(cat /proc/sys/kernel/random/uuid)"
+now="$(date -u +%Y-%m-%dT%H:%M:%SZ)"
+
+doc="$(jq -n \
+    --arg uuid "$uuid" --arg now "$now" --arg purl "$purl" --arg version "$run_version" \
+    --arg sha "$sha" --arg method "$method" --arg path "$bin" --arg link "$link" '
+{
+  bomFormat: "CycloneDX",
+  specVersion: "1.6",
+  serialNumber: ("urn:uuid:" + $uuid),
+  version: 1,
+  metadata: {
+    timestamp: $now,
+    tools: { components: [ { type: "application", supplier: { name: "SixWays" }, name: "agent-sbom-sixways" } ] }
+  },
+  components: [ {
+    type: "application",
+    "bom-ref": $purl,
+    supplier: { name: "Anthropic PBC" },
+    group: "@anthropic-ai",
+    name: "claude-code",
+    version: $version,
+    purl: $purl,
+    licenses: [ { license: { name: "Anthropic proprietary (package license: SEE LICENSE IN README.md)",
+                             url: "https://code.claude.com/docs/en/legal-and-compliance" } } ],
+    hashes: [ { alg: "SHA-256", content: $sha } ],
+    externalReferences: [ { type: "vcs", url: "https://github.com/anthropics/claude-code" } ],
+    properties: [
+      { name: "sixways:agent:install-method", value: $method },
+      { name: "sixways:agent:path", value: $path },
+      { name: "sixways:agent:command", value: $link },
+      { name: "sixways:agent:bundled-dependencies",
+        value: "Bun single-file executable; the bundled JavaScript dependencies and the Bun runtime are not listed and cannot be scanned" }
+    ]
+  } ],
+  compositions: [ { aggregate: "incomplete", assemblies: [ $purl ], dependencies: [ $purl ] } ]
+}')"
+
+if [ "$out" = - ]; then
+    printf '%s\n' "$doc"
+else
+    mkdir -p "$(dirname "$out")"
+    tmp="$(mktemp "$out.XXXXXX")"
+    printf '%s\n' "$doc" >"$tmp"
+    # mktemp creates 0600; a scanner may run as another user.
+    chmod 0644 "$tmp"
+    mv -f "$tmp" "$out"
+    echo "agent-sbom-sixways: wrote $out ($purl, $method)" >&2
+fi

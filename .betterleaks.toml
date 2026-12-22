@@ -1,0 +1,30 @@
+# Betterleaks configuration for SixWays repos.
+# Copy the shared part (down to the "repo-specific" marker) as
+# .betterleaks.toml to each repo root.
+# Excludes test fixtures and build artifacts that contain intentional fake secrets.
+#
+# [extend] useDefault = true is required. A config file with no [[rules]] and
+# no extend loads ZERO detection rules, so every scan reports "no leaks found"
+# whatever the tree contains. Before betterleaks 1.10.0 this file was
+# auto-loaded from the scan target, which silently disabled the CI secret scan
+# and the pre-commit hook in every repo that carried it.
+
+# Skip rationale (one line per entry, in order):
+#   - Git object store, not source (v2 no longer skips .git by default)
+#   - Test fixtures and build output that hold intentional fake secrets
+minVersion = "2.0.0"
+# Whole-file skips (migrated from v1 [[allowlists]] entries with paths only).
+prefilter = '''
+let p = trimPrefix(attributes["path"], "./");
+matchesAny(p, ["(^|/)\\.git/"])
+ || matchesAny(p, ["target/", ".*_test\\.go$", "test/", "tests/", "testdata/", "fixtures/", "docs/testing-auto-update\\.md$", "secret_scanner/", "kinetic_egress_test\\.go$"])
+'''
+
+# Ubuntu slice names in a generated list ("libgssapi-..." reads as an API key).
+filter = '''
+let p = trimPrefix(attributes["path"], "./");
+(matchesAny(p, ["^\\.ripped/resolve/[a-z0-9]+\\.json$"]) && matchesAny(finding.secret, ["^libgssapi-krb5-2_[a-z-]+$"]))
+'''
+
+[extend]
+useDefault = true
